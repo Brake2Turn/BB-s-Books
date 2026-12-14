@@ -72,6 +72,15 @@ The guide draws one screen (Home, board H3) and says new screens should reuse it
   - The choice is kept on the phone (`localStorage`), not in the library. It isn't part of a backup.
   - Swatches are 36px circles with a white edge, a label under each, and the guide's focus ring (2px in the swatch's colour, 3px offset) on the chosen one.
   - Gold stays for milestones only, and the washes don't change.
+- **Dark mode.** The guide has no dark palette, so these are judgement calls, kept as close to its spirit as possible:
+  - **Surfaces:** a deep ink background (`#14131B`), with `#1E1D27` where light mode has solid white: the top zone, fields, tint chips, sheets and ledges. Glass becomes smoked glass, translucent dark with a faint white edge.
+  - **Washes:** the four sorbet washes become dim jewel tones (plum-rose, berry, deep sky, amber), so the background still glows softly without glare.
+  - **Text:** ink `#F3F1F6` (16:1 on the background) and ink-2 `#B9B6C6` (9:1).
+  - **Accent:** the accent fill and its white icon stay as they are (5.3:1 to 6.3:1). Dark Berry is a shade lighter (`#BC3A6E`) so it stands out against the background. Accent text on a tint uses a lighter version of each accent on a dark tint, all 4.7:1 or more (`--accent-text`).
+  - **Kept as they are:** placeholder covers, confetti and the wheel's slices keep their sorbet colours, as do gold and the series lines. The wheel's titles stay dark on its pale slices.
+  - **To make this possible, two meanings that light mode shares were split:** `--surface` (solid surfaces) is separate from `--white` (white on the accent, the camera's corners and the shutter), and `--accent-text` (the accent as text or an icon) is separate from `--accent` (fills, dots and progress). In light mode both pairs have the same values as before, so light mode is unchanged.
+  - **No flash:** the choice is applied by a tiny script in the page's head, before anything is drawn. The phone's status bar follows the top of the screen.
+  - The choice is kept on the phone, like the accent, not in backups.
 - **Loaned-out dot on covers.** The guide says no badges on covers, and the owner asked for one exception: a loaned-out book gets a small dot at the cover's top right (`--size-dot-loan`, 12px, accent fill, 2px white edge, the chip shadow). It sits just outside the corner so it never covers the art. It also shows on the book page's cover. Screen readers hear "loaned out" in the book's name.
 - **Lending on the book page.** A glass card after the rating: "Lending" eyebrow, then two tint chips, "On my shelf" and "Loaned out".
   - When the book is loaned out, an optional "Who has it?" field and a caption ("With Sam since 20 October") appear.
@@ -169,7 +178,7 @@ The guide only says not to animate the washes or the count. So:
 
 - **Glass vs. tint:** Home's chips are glass when the reading card is showing (they sit over the washes, as on H3). With no reading card they move up onto white, so they switch to tint.
 - **Reduce Transparency:** glass becomes opaque white, glass chips become tint, and ledges become solid.
-- **Light only:** the guide is light-only, so the earlier dark mode was removed. `color-scheme: light` stops browsers darkening it.
+- **Light by default, dark by choice:** the guide is light-only, so an early dark mode was removed. The owner later asked for one, so Profile → Appearance now offers Light (the default, exactly the guide), Dark, or Match my phone (it follows the phone's own setting, live). See "Dark mode" below.
 - **Fonts** are self-hosted rather than loaded from Google Fonts, so the app works offline. Fraunces covers weights 300–500 and italic; Nunito Sans is the variable file.
 - **Cover loading tone** is `#EDE7E4` (from the BookCover spec), as the token `--cover-loading`.
 

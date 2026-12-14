@@ -38,8 +38,8 @@ let wheel = { books: [], rot: 0, token: 0, chosen: null };
 /** Unread = marked To be read, or never given a status. */
 export const unread = (list) => list.filter((b) => b.status === 'want' || !b.status);
 
-// Slice colours: the washes and the placeholder cover tones, all pale enough for ink labels.
-const SLICE_TONES = ['--wash-sky', '--wash-pink', '--wash-apricot', '--cover-sage', '--cover-periwinkle', '--wash-coral', '--cover-lilac', '--cover-cream'];
+// Slice colours: the sorbet colours and the placeholder cover tones, pale in both themes, with dark labels.
+const SLICE_TONES = ['--confetti-sky', '--confetti-pink', '--confetti-apricot', '--cover-sage', '--cover-periwinkle', '--confetti-coral', '--cover-lilac', '--cover-cream'];
 
 function drawWheel() {
   const { canvas } = spin;
@@ -50,8 +50,8 @@ function drawWheel() {
   const ctx = canvas.getContext('2d');
   const css = getComputedStyle(document.documentElement);
   const tones = SLICE_TONES.map((t) => css.getPropertyValue(t).trim());
-  const ink = css.getPropertyValue('--ink').trim();
-  const white = css.getPropertyValue('--white').trim();
+  const ink = css.getPropertyValue('--wheel-ink').trim();
+  const white = css.getPropertyValue('--surface').trim();
   const n = wheel.books.length;
   const r = size / 2;
   const seg = TAU / n;

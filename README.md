@@ -20,7 +20,7 @@ It's a web app you install on a phone's home screen. There's no app store, no ac
 | **Home** | The library count, the book she's reading now (with progress), then every book on plain white shelves of three, with search and one row of dropdown filters: status (Reading / To be read / Finished / Did not finish), genre and sort (newest, title, author by surname, rating). Scanning a book twice won't add a duplicate. |
 | **Activities** | **Reading goal** asks a few questions, one at a time (time frame, how many books, whether audiobooks count), then shows progress in a slim card on Home. One goal at a time. **Series** shows every series she has, covers overlapping in order, with a gold line when complete, orange when some are missing and light blue when a new book is coming. **Spin the wheel** picks her next read from the books she hasn't read yet. **Book shower** tumbles every cover in the library down the screen. |
 | **Social** | A placeholder: "Coming soon". |
-| **Profile** | Five rows: **Stats** (finished, reading, to be read, did not finish, audiobooks, loaned out, pages read, average rating, added this month, top genre), **Backup** (see below), **Appearance** (a choice of five accent colours), **Feedback** (see below) and **Settings** (empty for now). |
+| **Profile** | Five rows: **Stats** (finished, reading, to be read, did not finish, audiobooks, loaned out, pages read, average rating, added this month, top genre), **Backup** (see below), **Appearance** (Light, Dark or Match my phone, and a choice of five accent colours), **Feedback** (see below) and **Settings** (empty for now). |
 | **Series details** | On a book's page, the series name and number. New scans fill them in from Open Library where it knows them, and older books are looked up once in the background. |
 | **Lending** | On a book's page, mark it **Loaned out** and, optionally, who has it. A small dot shows at the top right of its cover. Home can show only loaned-out books, or sort them first. |
 | **Feedback** | Under Profile. A message box that emails the app's maker directly (through FormSubmit, as the app has no server). |
@@ -105,6 +105,7 @@ Browser tests drive the real app in headless Chromium with Playwright. They use 
 | `book-status` | To be read and Did not finish, Physical / Audiobook, author sort by surname, Stats rows, the scan chime on barcode and cover reads |
 | `games-and-profile` | Tabs, the Profile hub and its screens, accent colours, Spin the wheel, Book shower, lending (dot, filter, sort, saving) |
 | `goal-and-series` | Social, reading goal questions, one goal at a time, the Home card, counting finished books (and audiobooks), pace, Series grouping, overlap, the three line colours, editing, series lookups |
+| `dark-mode` | Light, Dark and Match my phone; remembered with no flash; follows the phone live; text and every accent stay AA in dark |
 | `home-and-feedback` | Search, filters, no profile button, feedback sending and failure |
 | `no-camera` | Clear message when there's no camera |
 | `start-screen` | Greeting by time of day, tap and Enter open the library |

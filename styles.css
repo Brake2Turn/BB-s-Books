@@ -24,7 +24,7 @@
   font-display: swap;
 }
 
-/* ---------- Tokens (light only, per the guide) ---------- */
+/* ---------- Tokens (light, per the guide; a dark set follows, at the owner's request) ---------- */
 :root {
   color-scheme: light;
 
@@ -36,6 +36,9 @@
   --accent: #2F5BD9;
   --accent-rgb: 47, 91, 217;   /* the accent as r, g, b, for the accent-tinted shadows; follows the chosen accent */
   --on-accent: var(--white);
+  --surface: #FFFFFF;           /* solid surfaces: the white zone, fields, tint chips, sheets, ledges. White in light mode */
+  --surface-rgb: 255, 255, 255;
+  --accent-text: var(--accent); /* the accent as text or an icon on the tint; lighter in dark mode so it stays AA */
   --tint: #E9EFFC;
   --tint-border: #D9E3FA;
   --outline: #E3E6F0;
@@ -46,6 +49,12 @@
   --wash-pink: #FFC4DA;
   --wash-sky: #C8E6FA;
   --wash-apricot: #FFE0B8;
+  /* Confetti and the wheel's pale slices keep the sorbet colours in both themes */
+  --confetti-coral: #FFC9B8;
+  --confetti-pink: #FFC4DA;
+  --confetti-sky: #C8E6FA;
+  --confetti-apricot: #FFE0B8;
+  --wheel-ink: #15141C;         /* titles on the wheel's pale slices, in both themes */
   --glass-card: rgba(255, 255, 255, 0.38);
   --glass-card-border: rgba(255, 255, 255, 0.75);
   --glass-chip-on: rgba(255, 255, 255, 0.8);
@@ -156,6 +165,56 @@
 :root[data-accent="forest"] { --accent: #2A7049; --accent-rgb: 42, 112, 73;  --tint: #E6F3EC; --tint-border: #D0E8DA; }
 :root[data-accent="teal"]   { --accent: #1B6F75; --accent-rgb: 27, 111, 117; --tint: #E4F3F4; --tint-border: #CDE7E9; }
 
+/* Dark mode (Profile → Appearance; the owner's request, see DESIGN_DECISIONS.md). The guide is light-only,
+   so these are judgement calls: deep ink surfaces, the washes as dim jewel tones, glass as smoked glass.
+   Text keeps AA: ink 16:1 and ink-2 9:1 on the background. Placeholder covers keep their colours. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-base: #14131B;
+  --surface: #1E1D27;
+  --surface-rgb: 30, 29, 39;
+  --ink: #F3F1F6;
+  --ink-2: #B9B6C6;
+  --on-accent: #FFFFFF;
+  --tint: #222B4E;
+  --tint-border: #24356B;
+  --accent-text: #7A96E7;
+  --outline: #34323F;
+  --ledge-solid: #24232E;
+  --ledge-solid-border: #34323F;
+  --track: rgba(255, 255, 255, 0.16);
+  --wash-coral: #4A2A33;
+  --wash-pink: #44223F;
+  --wash-sky: #1E3550;
+  --wash-apricot: #45331F;
+  --glass-card: rgba(38, 36, 50, 0.55);
+  --glass-card-border: rgba(255, 255, 255, 0.10);
+  --glass-chip-on: rgba(64, 61, 78, 0.85);
+  --glass-chip-on-border: rgba(255, 255, 255, 0.16);
+  --glass-chip-off: rgba(44, 42, 56, 0.5);
+  --glass-chip-off-border: rgba(255, 255, 255, 0.10);
+  --glass-ledge: rgba(44, 42, 56, 0.55);
+  --glass-ledge-border: rgba(255, 255, 255, 0.10);
+  --glass-tabbar: rgba(30, 29, 39, 0.66);
+  --glass-tabbar-border: rgba(255, 255, 255, 0.10);
+  --cover-loading: #2A2833;
+  --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 20px 50px rgba(0, 0, 0, 0.45);
+  --shadow-chip-on: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 18px rgba(0, 0, 0, 0.35);
+  --shadow-chip-off: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-cover: 0 14px 22px -10px rgba(0, 0, 0, 0.7);
+  --shadow-cover-sm: 0 14px 24px -12px rgba(0, 0, 0, 0.75);
+  --shadow-ledge: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 18px -8px rgba(0, 0, 0, 0.5);
+  --shadow-ledge-plain: 0 6px 14px -8px rgba(0, 0, 0, 0.6);
+  --shadow-tabbar: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 50px -12px rgba(0, 0, 0, 0.6);
+  --ripple: rgba(255, 255, 255, 0.55);
+  --ripple-soft: rgba(255, 255, 255, 0.18);
+}
+/* Each accent's dark tint and lighter text (text on tint 4.7:1 or more; white on the accent fill unchanged) */
+:root[data-theme="dark"][data-accent="berry"]  { --accent: #BC3A6E; --accent-rgb: 188, 58, 110; --tint: #3E2033; --tint-border: #55223C; --accent-text: #CE7B9B; }
+:root[data-theme="dark"][data-accent="plum"]   { --tint: #322649; --tint-border: #412C62; --accent-text: #AA88D8; }
+:root[data-theme="dark"][data-accent="forest"] { --tint: #212F2E; --tint-border: #233D34; --accent-text: #72A187; }
+:root[data-theme="dark"][data-accent="teal"]   { --tint: #1D2F38; --tint-border: #1D3C45; --accent-text: #69A0A4; }
+
 /* ---------- Base ---------- */
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -192,7 +251,7 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   right: 0;
   top: 0;
   height: calc(404px + env(safe-area-inset-top));
-  background: linear-gradient(180deg, var(--white) 0, var(--white) calc(282px + env(safe-area-inset-top)), rgba(255, 255, 255, 0) calc(394px + env(safe-area-inset-top)));
+  background: linear-gradient(180deg, var(--surface) 0, var(--surface) calc(282px + env(safe-area-inset-top)), rgba(var(--surface-rgb), 0) calc(394px + env(safe-area-inset-top)));
   pointer-events: none;
 }
 .screen .white-zone { left: 50%; right: auto; width: 100vw; transform: translateX(-50%); }
@@ -238,7 +297,7 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   border-radius: 50%;
   border: 1px solid var(--tint-border);
   background: var(--tint);
-  color: var(--accent);
+  color: var(--accent-text);
   position: relative;
   transition: background-color .18s var(--ease);
 }
@@ -362,9 +421,9 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .pill-select .icon { position: absolute; right: 11px; width: 16px; height: 16px; pointer-events: none; color: var(--ink-2); }
 .glass-chips .pill-select select { background: var(--glass-chip-off); border: 1px solid var(--glass-chip-off-border); box-shadow: var(--shadow-chip-off); color: var(--ink-2); -webkit-backdrop-filter: blur(var(--blur-chip)) saturate(1.6); backdrop-filter: blur(var(--blur-chip)) saturate(1.6); }
 .glass-chips .pill-select select.active { background: var(--glass-chip-on); border-color: var(--glass-chip-on-border); box-shadow: var(--shadow-chip-on); color: var(--ink); }
-.tint-chips .pill-select select { background: var(--white); border: 1px solid var(--outline); color: var(--ink-2); }
-.tint-chips .pill-select select.active { background: var(--tint); border-color: var(--tint); color: var(--accent); }
-.tint-chips .pill-select:has(select.active) .icon { color: var(--accent); }
+.tint-chips .pill-select select { background: var(--surface); border: 1px solid var(--outline); color: var(--ink-2); }
+.tint-chips .pill-select select.active { background: var(--tint); border-color: var(--tint); color: var(--accent-text); }
+.tint-chips .pill-select:has(select.active) .icon { color: var(--accent-text); }
 .chip {
   display: inline-flex;
   align-items: center;
@@ -386,8 +445,8 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .glass-chips .chip { background: var(--glass-chip-off); border: 1px solid var(--glass-chip-off-border); box-shadow: var(--shadow-chip-off); color: var(--ink-2); -webkit-backdrop-filter: blur(var(--blur-chip)) saturate(1.6); backdrop-filter: blur(var(--blur-chip)) saturate(1.6); }
 .glass-chips .chip[aria-pressed="true"], .glass-chips .chip[aria-selected="true"] { background: var(--glass-chip-on); border-color: var(--glass-chip-on-border); box-shadow: var(--shadow-chip-on); color: var(--ink); }
 /* tint, on pure white */
-.tint-chips .chip { background: var(--white); border: 1px solid var(--outline); color: var(--ink-2); }
-.tint-chips .chip[aria-pressed="true"] { background: var(--tint); border-color: var(--tint); color: var(--accent); }
+.tint-chips .chip { background: var(--surface); border: 1px solid var(--outline); color: var(--ink-2); }
+.tint-chips .chip[aria-pressed="true"] { background: var(--tint); border-color: var(--tint); color: var(--accent-text); }
 .tint-chips .chip:active { background: var(--tint); }
 
 /* ---------- BookCover + ShelfRow ---------- */
@@ -398,7 +457,7 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   margin-top: var(--ledge-gap);
   border-radius: var(--radius-ledge);
   /* Plain white, not glass: the owner wanted the shelves without the blurred-wash texture. */
-  background: var(--white);
+  background: var(--surface);
   border: 1px solid var(--outline);
   box-shadow: var(--shadow-ledge-plain);
 }
@@ -440,7 +499,7 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   height: 44px;
   padding: 0 16px;
   border-radius: var(--radius-pill);
-  background: var(--white);
+  background: var(--surface);
   border: 1px solid var(--outline);
   color: var(--ink-2);
 }
@@ -450,7 +509,7 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .field input::placeholder { color: var(--ink-2); font-weight: 600; }
 /* Genre on the book page: a tint chip that opens the genre list */
 .detail-genre { display: flex; justify-content: center; margin-top: 12px; }
-.genre-pick { position: relative; display: inline-flex; align-items: center; color: var(--accent); }
+.genre-pick { position: relative; display: inline-flex; align-items: center; color: var(--accent-text); }
 .genre-pick select {
   appearance: none;
   -webkit-appearance: none;
@@ -459,12 +518,12 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   border-radius: var(--radius-pill);
   border: 1px solid var(--tint);
   background: var(--tint);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }
-.genre-pick select.unset { background: var(--white); border-color: var(--outline); color: var(--ink-2); }
+.genre-pick select.unset { background: var(--surface); border-color: var(--outline); color: var(--ink-2); }
 .genre-pick:has(select.unset) { color: var(--ink-2); }
 .genre-pick .icon { position: absolute; right: 12px; width: 16px; height: 16px; pointer-events: none; }
 
@@ -489,7 +548,7 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 /* Stats + Profile */
 .stat-list { gap: 0; padding-top: 4px; padding-bottom: 4px; }
 .stat { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 12px 0; white-space: nowrap; }
-.stat + .stat { border-top: 1px solid rgba(255, 255, 255, 0.75); }
+.stat + .stat { border-top: 1px solid var(--glass-card-border); }
 .stat span { flex: none; font-size: 13px; font-weight: 700; color: var(--ink-2); }
 /* One line per row: a long value (a genre name) shrinks a little, then ellipsises, rather than wrapping. */
 .stat b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-display); font-size: 21px; line-height: 1.15; font-weight: 400; }
@@ -527,14 +586,14 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 /* Appearance: accent swatches */
 .swatches { display: flex; flex-wrap: wrap; gap: 4px 10px; }
 .swatch { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 52px; padding: 6px 0; border: 0; background: none; font-size: 12px; line-height: 16px; font-weight: 700; color: var(--ink-2); }
-.swatch i { width: 36px; height: 36px; border-radius: 50%; background: var(--swatch); border: 2px solid var(--white); box-shadow: var(--shadow-chip-on); }
+.swatch i { width: 36px; height: 36px; border-radius: 50%; background: var(--swatch); border: 2px solid var(--surface); box-shadow: var(--shadow-chip-on); }
 .swatch[aria-checked="true"] { color: var(--ink); }
 .swatch[aria-checked="true"] i { outline: 2px solid var(--swatch); outline-offset: 3px; }
 
 /* Games */
 .game-card { flex-direction: row; align-items: center; gap: 14px; width: 100%; text-align: left; color: var(--ink); }
 .game-card:active { transform: scale(.98); }
-.game-icon { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 50%; background: var(--tint); border: 1px solid var(--tint-border); color: var(--accent); }
+.game-icon { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 50%; background: var(--tint); border: 1px solid var(--tint-border); color: var(--accent-text); }
 .game-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .game-name { font-size: 16px; line-height: 22px; font-weight: 700; }
 .game-title { margin-top: 8px; font-family: var(--font-display); font-size: 36px; line-height: 42px; font-weight: 500; letter-spacing: -0.02em; }
@@ -542,7 +601,7 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .wheel-wrap { position: relative; width: min(84vw, 320px); aspect-ratio: 1; }
 .wheel { display: block; width: 100%; height: 100%; border-radius: 50%; box-shadow: var(--shadow-card); }
 .wheel-pointer { position: absolute; left: 50%; top: -6px; translate: -50% 0; width: 0; height: 0; border-left: 13px solid transparent; border-right: 13px solid transparent; border-top: 24px solid var(--accent); filter: drop-shadow(0 3px 4px rgba(21, 20, 28, 0.25)); }
-.wheel-hub { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 44px; height: 44px; border-radius: 50%; background: var(--white); border: 1px solid var(--outline); box-shadow: var(--shadow-chip-on); }
+.wheel-hub { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 44px; height: 44px; border-radius: 50%; background: var(--surface); border: 1px solid var(--outline); box-shadow: var(--shadow-chip-on); }
 .wheel-hub::after { content: ""; position: absolute; inset: 15px; border-radius: 50%; background: var(--accent); }
 .wheel-now { min-height: 26px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-display); font-size: 21px; line-height: 26px; font-weight: 400; text-align: center; }
 .spin-btn { min-width: 160px; }
@@ -574,9 +633,9 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .goal-hint { margin-top: -4px; }
 .goal-choices { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
 /* White with an outline (the tint kit), so the choices read on the white zone and the washes alike */
-.goal-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 60px; padding: 11px 18px; border-radius: var(--radius-card); background: var(--white); border: 1px solid var(--outline); text-align: left; color: var(--ink); transition: background-color .18s var(--ease); }
+.goal-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 60px; padding: 11px 18px; border-radius: var(--radius-card); background: var(--surface); border: 1px solid var(--outline); text-align: left; color: var(--ink); transition: background-color .18s var(--ease); }
 .goal-choice-label { font-size: 16px; line-height: 22px; font-weight: 700; }
-.goal-choice[aria-checked="true"] { background: var(--tint); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.goal-choice[aria-checked="true"] { background: var(--tint); border-color: var(--accent-text); box-shadow: inset 0 0 0 1px var(--accent); }
 .goal-date { margin-top: 2px; }
 .goal-stepper { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 12px; }
 .goal-step { width: 52px; height: 52px; margin: 0; font-size: 26px; line-height: 1; font-weight: 600; }
@@ -622,7 +681,7 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 /* Lending */
 .loan-details { display: flex; flex-direction: column; gap: 8px; }
 .book { position: relative; }
-.loan-dot { position: absolute; top: -4px; right: -4px; z-index: 1; width: var(--size-dot-loan); height: var(--size-dot-loan); border-radius: 50%; background: var(--accent); border: 2px solid var(--white); box-shadow: var(--shadow-chip-on); box-sizing: content-box; pointer-events: none; }
+.loan-dot { position: absolute; top: -4px; right: -4px; z-index: 1; width: var(--size-dot-loan); height: var(--size-dot-loan); border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); box-shadow: var(--shadow-chip-on); box-sizing: content-box; pointer-events: none; }
 .detail-cover { position: relative; }
 .detail-cover .loan-dot { top: -5px; right: -5px; }
 
@@ -792,7 +851,7 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 12px var(--gutter) calc(24px + env(safe-area-inset-bottom));
-  background: var(--white);
+  background: var(--surface);
   color: var(--ink);
   border-radius: var(--radius-card) var(--radius-card) 0 0;
   box-shadow: 0 -20px 50px rgba(var(--accent-rgb), 0.14);
@@ -865,7 +924,7 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   justify-content: center;
   gap: 4px;
   background: var(--tint);
-  color: var(--accent);
+  color: var(--accent-text);
   box-shadow: none;
   border: 1px solid var(--tint-border);
 }
@@ -1003,7 +1062,7 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .stars { display: flex; gap: 2px; margin-left: -6px; }
 .star { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink-2); }
 .star .icon { width: 28px; height: 28px; transition: fill .18s var(--ease), color .18s var(--ease); }
-.star.on { color: var(--accent); }
+.star.on { color: var(--accent-text); }
 .star.on .icon { fill: currentColor; }
 textarea {
   display: block;
@@ -1095,11 +1154,11 @@ dialog .toast { bottom: calc(24px + env(safe-area-inset-bottom)); }
 /* ---------- Accessibility preferences ---------- */
 /* Reduce Transparency: glass becomes its opaque equivalent. */
 @media (prefers-reduced-transparency: reduce) {
-  .glass-card, .reading-card, .toast { background: var(--white); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .glass-chips .chip { background: var(--white); border-color: var(--outline); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .glass-chips .chip[aria-pressed="true"], .glass-chips .chip[aria-selected="true"] { background: var(--tint); border-color: var(--tint); color: var(--accent); }
+  .glass-card, .reading-card, .toast { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .glass-chips .chip { background: var(--surface); border-color: var(--outline); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .glass-chips .chip[aria-pressed="true"], .glass-chips .chip[aria-selected="true"] { background: var(--tint); border-color: var(--tint); color: var(--accent-text); }
   .ledge { background: var(--ledge-solid); border: 0; border-top: 1px solid var(--ledge-solid-border); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .tabbar { background: var(--white); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .tabbar { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 /* Reduce Motion: fades only. */
 @media (prefers-reduced-motion: reduce) {

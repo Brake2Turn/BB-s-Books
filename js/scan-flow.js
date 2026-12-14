@@ -452,7 +452,7 @@ function confetti(originX, originY, { side = false, gold = false } = {}) {
   const css = getComputedStyle(document.documentElement);
   const colours = (gold
     ? ['--gold-light', '--gold', '--gold', '--gold-mid', '--gold-deep', '--white']
-    : ['--wash-coral', '--wash-pink', '--wash-sky', '--wash-apricot', '--accent', '--accent', '--white'])
+    : ['--confetti-coral', '--confetti-pink', '--confetti-sky', '--confetti-apricot', '--accent', '--accent', '--white'])
     .map((t) => css.getPropertyValue(t).trim());
   const dpr = Math.min(2, devicePixelRatio || 1);
   const w = innerWidth;

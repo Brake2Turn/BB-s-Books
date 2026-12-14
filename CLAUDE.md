@@ -15,6 +15,7 @@ Rules that are easy to break:
 
 - **Tokens only.** Token names and values in the `:root` block of `styles.css` match `design/tokens.json` one-to-one. Add a token there (and note it in `DESIGN_DECISIONS.md`) rather than writing a raw value in a component.
 - **One accent.** The accent (`--accent`; cobalt by default, or the colour she picks in Profile → Appearance) is for the scan button, the one primary action on a screen, progress fills, dots and the profile icon. Never use it as small text on the washes. Never write the cobalt hex in a component: use `--accent`, or `rgba(var(--accent-rgb), a)` for tinted shadows, so the accent choice reaches it. Any new accent choice must pass AA both ways (see `DESIGN_DECISIONS.md`).
+- **Light and dark.** Light is the default and is exactly the guide. Dark mode (Profile → Appearance) overrides tokens under `:root[data-theme="dark"]` in `styles.css`. In components, use `--surface` for solid white surfaces and `--accent-text` for accent-coloured text or icons; keep `--white` for white on the accent or over the camera. Never hard-code white or ink, or dark mode breaks. Check any new screen in both themes (`tests/dark-mode.mjs` takes screenshots).
 - **Glass vs. tint.** Glass goes over the washes. On the pure-white top zone, use the tint kit instead: tint chips and white fields with `--outline`. Home's chips switch automatically (`renderHome` in `js/app.js`).
 - **Shelf ledges are plain white**, not glass, at the owner's request: `--white`, `--outline` and `--shadow-ledge-plain`, no blur.
 - **Type.** Fraunces for what a reader would say out loud (app name, counts, book titles), never bold, never italic. The app title "BB's Books" is one style throughout (the owner asked for this; it replaces the guide's italic "Books"). Nunito Sans for everything else, 600 or heavier.
@@ -85,8 +86,9 @@ On `feature/content-v2` (not live yet):
 - Lending (loaned-out marking, filter, sort and cover dot).
 - Feedback moved into Profile, and a Social tab ("Coming soon") took its place. Games is now Activities.
 - Reading goal (questions one at a time, one goal, a slim card on Home) and Series (overlapped covers with gold, orange or light blue lines).
+- Dark mode: Light, Dark or Match my phone, in Profile → Appearance.
 
-That branch takes `DATA_VERSION` to 5 (adds `format`, `loaned`, `loanedTo`, `loanedAt`, `finishedAt`, `seriesNo`, `seriesTotal` and `seriesNext`; `series` itself is filled in by a once-only lookup, like `genre`) and `sw.js` to `v17`. On her phone that's one upgrade, from 3 to 5.
+That branch takes `DATA_VERSION` to 5 (adds `format`, `loaned`, `loanedTo`, `loanedAt`, `finishedAt`, `seriesNo`, `seriesTotal` and `seriesNext`; `series` itself is filled in by a once-only lookup, like `genre`) and `sw.js` to `v18`. On her phone that's one upgrade, from 3 to 5.
 
 ## Feedback
 

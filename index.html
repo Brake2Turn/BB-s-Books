@@ -17,6 +17,8 @@
   <link rel="preload" href="fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/nunito-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <!-- Light or dark, and the accent colour, before the first paint, so the app never flashes the wrong look. -->
+  <script>try { var d = document.documentElement, t = localStorage.getItem('bbs-theme'), a = localStorage.getItem('bbs-accent'); if (t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)) d.dataset.theme = 'dark'; if (a && a !== 'cobalt') d.dataset.accent = a; } catch (e) {}</script>
 </head>
 <body>
   <!-- WashBackground: six blurred circles, always behind everything -->
@@ -241,6 +243,10 @@
         <p class="header-count"><b data-count></b><span data-count-unit></span></p>
       </header>
       <div class="stack">
+        <div class="glass-card list-card">
+          <p class="eyebrow" id="themeLabel"><i></i>Light or dark</p>
+          <div id="themePicker" class="chips tint-chips theme-picker" role="group" aria-labelledby="themeLabel"></div>
+        </div>
         <div class="glass-card list-card">
           <p class="eyebrow" id="accentLabel"><i></i>Accent colour</p>
           <p class="body-text">For the scan button, highlights and dots across the app.</p>

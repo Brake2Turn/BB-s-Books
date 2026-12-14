@@ -65,6 +65,7 @@ const els = {
   dLoanTo: $('#dLoanTo'),
   dLoanSince: $('#dLoanSince'),
   accentPicker: $('#accentPicker'),
+  themePicker: $('#themePicker'),
   goalCard: $('#goalCard'),
   dSeries: $('#dSeries'),
   dSeriesNo: $('#dSeriesNo'),
@@ -85,6 +86,19 @@ let picker = null; // cover picker on the book page, while open
 
 // Accent choices (Profile → Appearance). Values live in styles.css; cobalt is the guide's own.
 const ACCENTS = [['cobalt', 'Cobalt', '#2F5BD9'], ['berry', 'Berry', '#B02A5E'], ['plum', 'Plum', '#7A45C2'], ['forest', 'Forest', '#2A7049'], ['teal', 'Teal', '#1B6F75']];
+
+// Light or dark (Profile → Appearance). 'system' follows the phone's own setting, live.
+const THEMES = [['light', 'Light'], ['dark', 'Dark'], ['system', 'Match my phone']];
+const darkQuery = matchMedia('(prefers-color-scheme: dark)');
+
+function applyTheme(name = pref('bbs-theme') || 'light') {
+  const dark = name === 'dark' || (name === 'system' && darkQuery.matches);
+  if (dark) document.documentElement.dataset.theme = 'dark';
+  else delete document.documentElement.dataset.theme;
+  // The phone's status bar matches the top of the screen.
+  $('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--surface').trim() || '#FFFFFF';
+}
+darkQuery.addEventListener('change', () => { if (pref('bbs-theme') === 'system') applyTheme(); });
 
 function applyAccent(name) {
   if (!ACCENTS.some(([n]) => n === name) || name === 'cobalt') delete document.documentElement.dataset.accent;
@@ -471,6 +485,21 @@ const dateLabel = (t) => new Date(t).toLocaleDateString('en-GB', { day: 'numeric
 
 /** Appearance: one swatch per accent colour. The choice is kept on this device. */
 function renderAppearance() {
+  const theme = pref('bbs-theme') || 'light';
+  els.themePicker.replaceChildren(...THEMES.map(([name, label]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.dataset.theme = name;
+    b.setAttribute('aria-pressed', String(name === theme));
+    b.textContent = label;
+    b.addEventListener('click', () => {
+      pref('bbs-theme', name);
+      applyTheme(name);
+      renderAppearance();
+    });
+    return b;
+  }));
   const chosen = pref('bbs-accent') || 'cobalt';
   els.accentPicker.replaceChildren(...ACCENTS.map(([name, label, hex]) => {
     const b = document.createElement('button');
@@ -1035,6 +1064,7 @@ document.addEventListener('click', (e) => {
 });
 els.goalCard.addEventListener('click', () => goals.open());
 applyAccent(pref('bbs-accent'));
+applyTheme();
 
 document.addEventListener('click', (e) => {
   const go = e.target.closest('[data-go]');
