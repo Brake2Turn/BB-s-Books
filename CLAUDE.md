@@ -66,29 +66,20 @@ The library lives in IndexedDB on her phone, separate from the code, so deployin
 - **Restores merge.** "Add books from a backup" never deletes books. The newer copy of a book wins (`updatedAt`). Whole-library rollback is only through Profile → Automatic copies, which saves today's library first.
 - **Test with an old library.** Before shipping a data change, open the app over a library saved by the previous version and check nothing is lost.
 
-## Current state (October 2026)
+## Current state (December 2026)
 
-Everything the owner has asked for so far is built and live, and all tests pass:
+Everything the owner has asked for so far is built and live on `main`, and all tests pass:
 - start-up greeting and ripple
-- Home with the reading card, search and dropdown filters
+- Home with the reading card, the reading goal card, search and dropdown filters (To be read, Reading, Finished, Did not finish, Loaned out; author sort by surname)
 - plain white shelves and the count on every tab
-- Stats, Feedback and Profile (backup, merge restore, automatic copies)
-- barcode and cover scanning, the edition cover picker and genres
+- tabs: Home, Activities (Reading goal, Series, Spin the wheel, Book shower), Scan, Social ("Coming soon"), Profile (Stats, Backup, Appearance, Feedback, Settings)
+- backup, merge restore and automatic copies
+- barcode and cover scanning with the scan chime, the edition cover picker (instant change), genres and series
+- the book page: status, Physical / Audiobook, lending, series, rating and review
+- accent colours and dark mode (Light, Dark or Match my phone)
 - the tap-to-continue celebration with gold milestones
 
-`DATA_VERSION` is 3, the database version is 2 and `sw.js` is at `v13` on `main`. BB has installed it to her home screen and has a good number of books in it.
-
-On `feature/content-v2` (not live yet):
-- To be read (renamed from Want to read), Did not finish, Physical / Audiobook for finished books, author sort by surname, and the scan chime (`js/sound.js`).
-- The cover picker changes the cover at once and keeps its scroll position.
-- The Games tab (Spin the wheel, Book shower) in place of Stats.
-- Profile as a hub (Stats, Backup, Appearance with accent colours, Settings).
-- Lending (loaned-out marking, filter, sort and cover dot).
-- Feedback moved into Profile, and a Social tab ("Coming soon") took its place. Games is now Activities.
-- Reading goal (questions one at a time, one goal, a slim card on Home) and Series (overlapped covers with gold, orange or light blue lines).
-- Dark mode: Light, Dark or Match my phone, in Profile → Appearance.
-
-That branch takes `DATA_VERSION` to 5 (adds `format`, `loaned`, `loanedTo`, `loanedAt`, `finishedAt`, `seriesNo`, `seriesTotal` and `seriesNext`; `series` itself is filled in by a once-only lookup, like `genre`) and `sw.js` to `v18`. On her phone that's one upgrade, from 3 to 5.
+`DATA_VERSION` is 5, the database version is 2 and `sw.js` is at `v18`. Data version 5 went live in December 2026; libraries upgrade from 3 to 5 in one step, with an automatic copy first. BB has installed the app to her home screen and has a good number of books in it.
 
 ## Feedback
 
