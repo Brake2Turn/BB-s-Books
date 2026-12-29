@@ -128,6 +128,13 @@ The guide draws one screen (Home, board H3) and says new screens should reuse it
   - Reduce Motion shows up to 40 covers fading in where they'd land, then fading away.
   - This is the owner's request, and it's a game she starts herself, so it's motion she chose.
 
+## App icon
+
+- **"BB" on a shelf.** The owner asked for an icon with "BB" on it. It keeps the sorbet washes (coral, pink, sky, apricot, blurred as on every screen) on `--bg-base`, with "BB" in Fraunces at weight 500 (the app title's weight, display optical size) in `--ink`, standing on one plain white shelf ledge (`--white`, `--outline`, a soft shadow), as the shelves are.
+- The letters are outlines taken from the bundled Fraunces font, so the icon needs no font to draw. The capitals are about 37% of the icon's height and sit inside Android's circle crop with room to spare.
+- `icons/icon.svg` (rounded corners, for browser tabs) and the PNGs (`icon-180.png` for iPhone, `icon-192.png` and `icon-512.png` for Android, full-bleed squares the phone rounds itself) all come from the same drawing.
+- Replaces the earlier icon of two shelves of placeholder covers with a scan button.
+
 ## Components the guide doesn't specify
 
 - **Primary button** (Add to library, Save review): built like the scan button. Cobalt pill, 52px tall, white 60% border, `--shadow-scan`, Nunito Sans 14/700. It is the screen's one cobalt action, as the guide asks.
